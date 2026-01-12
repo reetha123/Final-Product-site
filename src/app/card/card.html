@@ -1,0 +1,24 @@
+<!-- <div class="card" style="width: 18rem;" *ngFor="let item of repeat; let i =index">
+  <img src="https://www.bing.com/th/id/OIP.uEmted3yi3LdtAOfqLGTHAHaEo?w=231&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.5&pid=3.1&rm=2&ucfimg=1" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div> -->
+<div class="card-container">
+  <div class="row">
+    @for(item of products;track item.id)
+    {
+    <div class="col-md-3 mb-3">
+      <div class="card">
+        <img src="{{item.thumbnail}}" alt="product image" class="product-img" />
+        <h2> {{item.title}}</h2>
+        <p>{{item.price}}</p>
+
+        <a [routerLink]="['/single-listview',item.id]">Goto</a>
+      </div>
+    </div>}
+
+  </div>
+</div>

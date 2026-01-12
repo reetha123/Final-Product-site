@@ -1,0 +1,40 @@
+<div class="home-container">
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Radiance Redefined</h1>
+            <p class="subtitle">Experience the art of beauty with our curated collection.</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-content">
+            <h2>Our Philosophy</h2>
+            <p>At Glow & Co., we believe beauty is more than just skin deep. It's about confidence, expression, and
+                self-care. Our products are ethically sourced and scientifically proven to enhance your natural glow.
+            </p>
+        </div>
+        <div class="about-image">
+            <img src="https://images.pexels.com/photos/2536965/pexels-photo-2536965.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt="Beauty Composition">
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <h2>New Arrivals</h2>
+        <p class="section-subtitle">Unveil your best self with our latest collection of premium skincare and beauty
+            essentials, meticulously curated just for you.</p>
+        <div class="product-grid">
+            <div *ngFor="let product of featuredProducts" class="product-card">
+                <a [routerLink]="['/single-listview', product.id]" class="card-link">
+                    <div class="image-wrapper">
+                        <img [src]="product.thumbnail" [alt]="product.title" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3>{{ product.title }}</h3>
+                        <p class="price">\${{ product.price }}</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
